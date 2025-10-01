@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>랩매니저 PRO 실행</title>
+  <script>
+    function openApp() {
+      const ua = navigator.userAgent || navigator.vendor || window.opera;
+      const ios = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+      const android = /Android/.test(ua);
+
+      // 앱 실행 스킴 (랩매니저 PRO 공식 문서에서 스킴이 공개되지 않아 placeholder 사용)
+      const ios_deeplink = "labmanager://";  
+      const android_intent = "intent://open#Intent;package=com.smartjack.labmanagerpro;end";
+
+      // 앱스토어 주소
+      const ios_store = "https://apps.apple.com/kr/app/%EB%9E%A9%EB%A7%A4%EB%8B%88%EC%A0%80-pro/id1596853407";
+      const android_store = "https://play.google.com/store/apps/details?id=com.smartjack.labmanagerpro";
+
+      if (ios) {
+        // iOS: 스킴 실행 시도 후 실패 시 App Store로
+        window.location = ios_deeplink;
+        setTimeout(()=>{ window.location = ios_store; }, 1000);
+      } else if (android) {
+        // Android: intent 실행 → 실패 시 Play Store로
+        window.location = android_intent;
+        setTimeout(()=>{ window.location = android_store; }, 800);
+      } else {
+        // PC 등은 공식 홈페이지나 안내 페이지로 이동
+        window.location = "https://www.smartjack.co.kr/";
+      }
+    }
+    window.onload = openApp;
+  </script>
+</head>
+<body>
+  <p>랩매니저 PRO 앱을 실행 중입니다... 잠시만 기다려주세요.</p>
+  <p><a href="https://play.google.com/store/apps/details?id=com.smartjack.labmanagerpro">앱이 열리지 않으면 여기를 눌러주세요</a></p>
+</body>
+</html>
